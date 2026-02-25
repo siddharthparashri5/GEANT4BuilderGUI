@@ -1,0 +1,9 @@
+# G4SimGUI requirements
+PyQt5>=5.15
+matplotlib>=3.5
+numpy>=1.21
+scipy>=1.7
+
+# Optional — enables OpenGL viewport (faster 3D)
+# PyOpenGL>=3.1
+# PyOpenGL_accelerate>=3.1
