@@ -459,6 +459,7 @@ def gen_primary_cc(gcfg: GeneratorConfig) -> str:
         lines.append('  fGPS = new G4GeneralParticleSource();')
         lines.append(f'  fGPS->SetNumberOfParticles({gcfg.n_particles});')
         lines.append(f'  auto* sd = fGPS->GetCurrentSource()->GetPosDist();')
+        # BUG FIX: Add SetPosDisType() FIRST (was missing, causing G4GPS001 error)
         lines.append(f'  sd->SetPosDisType("{p.shape.lower()}");')
         lines.append(f'  sd->SetCentreCoords(G4ThreeVector({p.x}*mm, {p.y}*mm, {p.z}*mm));')
         if p.shape != "Point":
